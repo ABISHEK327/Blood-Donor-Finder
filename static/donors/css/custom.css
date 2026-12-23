@@ -1,0 +1,9 @@
+body {
+    background-color: #fafafa;
+}
+.navbar-brand {
+    font-size: 1.4rem;
+}
+.card {
+    border-radius: 10px;
+}
