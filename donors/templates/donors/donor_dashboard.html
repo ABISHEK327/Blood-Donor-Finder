@@ -1,0 +1,31 @@
+{% extends 'donors/base.html' %}
+{% block content %}
+<h2 class="mb-4">Donor Dashboard</h2>
+{% if donor_profile %}
+  <div class="card p-4 shadow-sm">
+    <p><strong>Name:</strong> {{ donor_profile.name }}</p>
+    <p><strong>Blood Group:</strong> <span class="badge bg-danger">{{ donor_profile.blood_group }}</span></p>
+    <p><strong>Phone:</strong> {{ donor_profile.phone_number }}</p>
+    <p><strong>Location:</strong> {{ donor_profile.location }}</p>
+    <p><strong>Age:</strong> {{ donor_profile.age }}</p>
+    <p><strong>Availability:</strong>
+      {% if donor_profile.is_available %}
+        <span class="badge bg-success">Available</span>
+      {% else %}
+        <span class="badge bg-secondary">Not Available</span>
+      {% endif %}
+    </p>
+    <div class="d-flex gap-2 mt-2">
+      <a href="{% url 'donor_profile_form' %}" class="btn btn-outline-danger btn-sm">Edit Profile</a>
+      <form method="post" action="{% url 'toggle_availability' %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-outline-secondary btn-sm">Toggle Availability</button>
+      </form>
+      <a href="{% url 'incoming_requests' %}" class="btn btn-outline-primary btn-sm">View Requests</a>
+    </div>
+  </div>
+{% else %}
+  <p>You haven't created your donor profile yet.</p>
+  <a href="{% url 'donor_profile_form' %}" class="btn btn-danger">Create Profile</a>
+{% endif %}
+{% endblock %}

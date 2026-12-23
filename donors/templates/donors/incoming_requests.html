@@ -1,0 +1,39 @@
+{% extends 'donors/base.html' %}
+{% block content %}
+<h2 class="mb-4">Incoming Blood Requests</h2>
+{% if requests_list %}
+<table class="table table-bordered table-hover">
+  <thead class="table-danger">
+    <tr><th>Seeker</th><th>Message</th><th>Status</th><th>Date</th><th>Action</th></tr>
+  </thead>
+  <tbody>
+  {% for req in requests_list %}
+    <tr>
+      <td>{{ req.seeker.username }}</td>
+      <td>{{ req.message|default:"-" }}</td>
+      <td>
+        {% if req.status == 'Accepted' %}
+          <span class="badge bg-success">{{ req.status }}</span>
+        {% elif req.status == 'Rejected' %}
+          <span class="badge bg-danger">{{ req.status }}</span>
+        {% else %}
+          <span class="badge bg-warning text-dark">{{ req.status }}</span>
+        {% endif %}
+      </td>
+      <td>{{ req.created_at|date:"d M Y H:i" }}</td>
+      <td>
+        {% if req.status == 'Pending' %}
+        <a href="{% url 'respond_request' req.id 'accept' %}" class="btn btn-success btn-sm">Accept</a>
+        <a href="{% url 'respond_request' req.id 'reject' %}" class="btn btn-danger btn-sm">Reject</a>
+        {% else %}
+          &mdash;
+        {% endif %}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>No requests yet.</p>
+{% endif %}
+{% endblock %}

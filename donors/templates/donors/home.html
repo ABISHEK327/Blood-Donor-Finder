@@ -1,0 +1,12 @@
+{% extends 'donors/base.html' %}
+{% block content %}
+<div class="text-center py-5">
+  <h1 class="display-5 fw-bold text-danger">Welcome to Blood Donor Finder</h1>
+  <p class="lead">Connect blood donors with people in need, quickly and easily.</p>
+  {% if not user.is_authenticated %}
+    <a href="{% url 'register' %}" class="btn btn-danger btn-lg mt-3">Get Started</a>
+  {% else %}
+    <a href="{% url 'dashboard' %}" class="btn btn-danger btn-lg mt-3">Go to Dashboard</a>
+  {% endif %}
+</div>
+{% endblock %}

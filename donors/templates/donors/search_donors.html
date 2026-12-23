@@ -1,0 +1,31 @@
+{% extends 'donors/base.html' %}
+{% block content %}
+<h2 class="mb-4">Search Donors</h2>
+<form method="get" class="row g-2 mb-4">
+  <div class="col-auto">{{ form.blood_group }}</div>
+  <div class="col-auto">{{ form.location }}</div>
+  <div class="col-auto"><button type="submit" class="btn btn-danger">Search</button></div>
+</form>
+
+{% if donors %}
+<table class="table table-bordered table-hover">
+  <thead class="table-danger">
+    <tr><th>Name</th><th>Blood Group</th><th>Location</th><th>Phone</th><th>Age</th><th>Action</th></tr>
+  </thead>
+  <tbody>
+  {% for donor in donors %}
+    <tr>
+      <td>{{ donor.name }}</td>
+      <td><span class="badge bg-danger">{{ donor.blood_group }}</span></td>
+      <td>{{ donor.location }}</td>
+      <td>{{ donor.phone_number }}</td>
+      <td>{{ donor.age }}</td>
+      <td><a href="{% url 'send_request' donor.id %}" class="btn btn-sm btn-danger">Send Request</a></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>No available donors found. Try a different search.</p>
+{% endif %}
+{% endblock %}

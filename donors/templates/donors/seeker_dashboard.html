@@ -1,0 +1,8 @@
+{% extends 'donors/base.html' %}
+{% block content %}
+<h2 class="mb-4">Seeker Dashboard</h2>
+<div class="d-flex gap-2">
+  <a href="{% url 'search_donors' %}" class="btn btn-danger">Search Donors</a>
+  <a href="{% url 'request_status' %}" class="btn btn-outline-danger">My Requests</a>
+</div>
+{% endblock %}

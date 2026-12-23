@@ -1,0 +1,34 @@
+{% extends 'donors/base.html' %}
+{% block content %}
+<h2 class="mb-4">My Requests</h2>
+{% if requests_list %}
+<table class="table table-bordered table-hover">
+  <thead class="table-danger">
+    <tr><th>Donor</th><th>Blood Group</th><th>Phone</th><th>Status</th><th>Date</th></tr>
+  </thead>
+  <tbody>
+  {% for req in requests_list %}
+    <tr>
+      <td>{{ req.donor.name }}</td>
+      <td>{{ req.donor.blood_group }}</td>
+      <td>
+        {% if req.status == 'Accepted' %}{{ req.donor.phone_number }}{% else %}-{% endif %}
+      </td>
+      <td>
+        {% if req.status == 'Accepted' %}
+          <span class="badge bg-success">{{ req.status }}</span>
+        {% elif req.status == 'Rejected' %}
+          <span class="badge bg-danger">{{ req.status }}</span>
+        {% else %}
+          <span class="badge bg-warning text-dark">{{ req.status }}</span>
+        {% endif %}
+      </td>
+      <td>{{ req.created_at|date:"d M Y H:i" }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>No requests sent yet.</p>
+{% endif %}
+{% endblock %}
